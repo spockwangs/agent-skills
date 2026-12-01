@@ -36,3 +36,4 @@ playbook. Load the playbook chosen by the user; if the user chooses none, contin
 - **Refactor** Change the code's structure without changing behavior.
 - **Bug-fix** Reproduce a bug, identify its cause and fix it.
 - **Investigate** Answer a question about existing code or behavior. No code changes.
+- **Create-issue** Capture a problem and its expected behavior as a new issue after checking for duplicates.
