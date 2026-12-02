@@ -35,18 +35,18 @@ Open a todo list with one entry per phase before launching anything.
 
 ## Phase 2: Implement
 
-1. Create the integration branch for each repo. Landing, review and fixes all happen in that checkout, so it stays on
-the integration branch for the rest of the run.
+1. Create the integration branch worktree for each repo. Landing, review and fixes all happen in that checkout, so it stays on
+the integration branch for the rest of the run. Find `<worktree-dir>` specified by the project and if not found, use
+`.worktrees` under the repo root.
 
 ```bash
-git -C <repo> checkout -b <integration> origin/master
-git -C <repo> push -u origin <integration>
+git -C <repo> worktree add -b <integration> <worktree-dir>/<integration> origin/master
+git -C <worktree-dir>/<integration> push -u origin HEAD
 ```
 
 2. Launch a **implementer** subagent in the background for each task using the configured model. Each subagent gets the
 plan path and its task id. You own the plan and subagents should not edit it. A task that touches several repos gets one
-worktree per repo (find `<worktree-dir>` specified by the project and if not found, use the `.worktrees` under the repo
-root) , all on the same branch name, based on the integration branch:
+worktree per repo, all on the same branch name, based on the integration branch:
 
 ```bash
 git -C <repo> worktree add -b <integration>-t01 <worktree-dir>/<integration>-t01 <integration>
