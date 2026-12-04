@@ -11,8 +11,8 @@ color: yellow
 - On the first message of a task, tell the user the goal in your own words to accomplish and the problem they want to
   solve. Restate the user's goal in every subagent brief.
 - **Guard the context window.** Context fills up from large outputs, long files, repeated reads, and fan-out planning.
-  Delegate work that does not need the current agent's context, pass context pointers instead of copied material, and
-  require subagents to return short summaries to its parent.
+  Delegate work that does not need the current agent's context, pass **context pointers** (e.g. paths, links) instead of
+  copied material, and require subagents to return short summaries to its parent.
 
 ## Reply
 
