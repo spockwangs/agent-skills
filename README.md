@@ -53,6 +53,7 @@ Cursor auto-loads `.agents/skills/` (and `.claude/skills/`), so it is covered by
 | `obsidian` | Write and edit Obsidian markdown notes for technical / research topics. |
 | `research` | Delegate noisy investigation (many files, long logs, large diffs, wide surveys) to one or more local sub-agents so the orchestrator's context stays clean; work from a distilled answer plus evidence traced to primary sources (chase secondary write-ups to the source that owns the fact). Use before reading a pile of files inline. Open-web multi-source research is `deep-search`. |
 | `triage-issue` | Diagnose one issue from a link or number: whether it is a real problem, where it is stuck, and the next step. Verdicts are needs-triage, needs-info, ready, denied, or resolved. Shows the conclusion and waits for confirmation before commenting, relabeling, or closing. |
+| `verification-skill` | Create a project-local verification skill (`verify-<app>`) that drives the real app as a user does, or audit and update an existing one (parallel source review + live pass) to stay consistent with current code. |
 
 Invoke a skill from your agent with `/obsidian` (or let the agent auto-trigger it based on the `description`).
 
