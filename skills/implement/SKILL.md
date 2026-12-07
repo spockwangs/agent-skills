@@ -41,7 +41,7 @@ the integration branch for the rest of the run. Find `<worktree-dir>` specified 
 
 ```bash
 git -C <repo> worktree add -b <integration> <worktree-dir>/<integration> origin/master
-git -C <worktree-dir>/<integration> push -u origin HEAD
+git -C <worktree-dir>/<integration> push -u origin
 ```
 
 2. Launch a **implementer** subagent in the background for each task using the configured model. Each subagent gets the
