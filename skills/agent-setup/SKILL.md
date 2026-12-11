@@ -34,4 +34,8 @@ to appropriate places specified by the harness. Overwrite the whole file so re-r
 implementer: <chosen-model>
 code-reviewer: <chosen-model>
 planner: <chosen-model>
+
+Fallback: when launching a subagent, if that role's model is not in the session's available
+subagent model list (missing, renamed, or no quota), omit the model / use inherit so the
+subagent uses the parent agent's model. Do not fail the launch or pick a different listed model.
 ```
