@@ -9,6 +9,7 @@ Apply these rules when writing or reviewing C++ source code.
 - To avoid indeterminate order of initialization or destruction:
   - dynamic initialization is allowed only for function-local static variables;
   - non-local static variables must not be dynamically initialized or destroyed.
+- Do initialize any variable at declaration.
 - Do not put a function implementation in a header if it has more than one statement. Templates are exempt: their
   definitions must be visible at every instantiation, so keep them in the header or an included definition file.
 - Put implementation-detail symbols in the implementation file. If a member function never uses `this` or any member,
