@@ -35,9 +35,11 @@ Open a todo list with one entry per phase before launching anything.
 
 ## Phase 2: Implement
 
-1. Create the integration branch worktree for each repo. Landing, review and fixes all happen in that checkout, so it stays on
-the integration branch for the rest of the run. Find `<worktree-dir>` specified by the project and if not found, use
-`.worktrees` under the repo root.
+1. Create the integration branch worktree for each repo. Landing, review and fixes all happen in that checkout, so it stays on  
+the integration branch for the rest of the run. If a worktree has been created for the current session (i.e.  
+`git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`), do not create a new one; use that existing worktree
+as the integration branch instead. Otherwise find
+`<worktree-dir>` specified by the project and if not found, use `.worktrees` under the repo root.
 
 ```bash
 git -C <repo> worktree add -b <integration> <worktree-dir>/<integration> origin/master
@@ -64,6 +66,13 @@ touched, from that repo's original checkout, which is on the integration branch:
 git -C <repo> merge --ff-only <integration>-t01
 ```
 
+Then clean up the worktrees of that task in every repo it touched, so they do not pile up:
+
+```bash
+git -C <repo> worktree remove <worktree-dir>/<integration>-t01
+git -C <repo> worktree prune
+```
+
 Update the plan's `Status` fields and recompute the frontier. Launch everything newly unblocked in parallel. Repeat until every task has finished.
 
 ## Phase 3: Review
@@ -76,13 +85,4 @@ checkout and pointing it at that report.
 
 ## Phase 4: Summary
 
-1. Remove every worktree of the run, then let git forget the ones already gone:
-
-```bash
-git -C <repo> worktree remove <worktree-dir>/<integration>-t01
-git -C <repo> worktree prune
-```
-
-Leave the original checkout on the integration branch: switching it back is the user's call.
-
-2. List the changes by module and why, and the proof that it works.
+List the changes by module and why, and the proof that it works.
