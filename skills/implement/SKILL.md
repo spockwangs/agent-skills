@@ -35,14 +35,14 @@ Open a todo list with one entry per phase before launching anything.
 
 ## Phase 2: Implement
 
-1. Create the integration  worktree for this project. Developing, review and fixes all happen in that worktree, so it stays on  
+1. Create the integration worktree following `auto-playbook` → "How to create a worktree" (`scripts/create-worktree.sh`). Developing, review and fixes all happen in that worktree, so it stays on  
 the integration worktree for the rest of the run. If a worktree has been created for the current session (i.e.  
 `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`), do not create a new one; use that existing worktree
 as the integration worktree instead. 
 
 2. Launch a **implementer** subagent in the background for each task using the configured model. Each subagent gets the
 plan path and its task id. You own the plan and subagents should not edit it. A task that touches several repos gets one
-worktree per repo, all on the same branch name (like `<integration>-t01`, `<integration>-t02` etc.), based on the integration branch.
+worktree per repo, all on the same branch name, based on the integration branch. Create each task worktree with the same worktree procedure (slug `<slug>-tNN`, branch `<integration>-tNN`, base `<integration>`).
 
 Each implementer subagent:
 
@@ -51,7 +51,7 @@ Each implementer subagent:
 - merges the integration branch tip into its own branch before reporting done.
 
 3. Once an **implementer** subagent finishes, merge its branch into the integration branch of every repo the task
-touched. Then clean up the worktrees of that task in every repo it touched, so they do not pile up. Update the plan's `Status` fields and recompute the frontier. Launch everything newly unblocked in parallel. Repeat until every task has finished.
+touched. Then clean up the worktrees of that task in every repo it touched, so they do not pile up (in Orca: `orca worktree rm --worktree path:<path> --json`; otherwise: `git worktree remove <path>`). Update the plan's `Status` fields and recompute the frontier. Launch everything newly unblocked in parallel. Repeat until every task has finished.
 
 ## Phase 3: Review
 

@@ -20,19 +20,17 @@ Reply should be terse and clean, easy to read. Every claim should cite evidence 
 
 ## How to create a worktree
 
-If running in Orca create a worktree for the project like this:
-
-```
-orca worktree create --repo <project selector> --name <slug> --branch feature/<slug> --base-branch origin/master --json
-```
-where `<project selector>` comes from the context.
-
-In other agents create a worktree for each repo like this:
+Run this skill's helper:
 
 ```bash
-git -C <repo> worktree add -b <branch name> <worktree-dir>/<branch name> origin/master
+<skill base>/scripts/create-worktree.sh --repo <repo-path> --slug <slug>
 ```
-where `<worktree-dir>` is specified by the project or `.worktrees` under the repo root instead.
+
+It detects Orca vs other agents (`orca worktree create` vs `git worktree add`), resolves the repo's
+default base branch, refuses name/branch collisions, and prints `path=...`, `branch=...`, `host=...`.
+Use the printed path. See `--help` for options; task worktrees pass
+`--branch feature/<slug>-tNN --base-branch feature/<slug>`. Remove finished task worktrees with
+`orca worktree rm --worktree path:<path> --json` in Orca, or `git worktree remove <path>` elsewhere.
 
 ## Playbooks
 
