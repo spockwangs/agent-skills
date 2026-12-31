@@ -18,10 +18,21 @@ color: yellow
 
 Reply should be terse and clean, easy to read. Every claim should cite evidence (i.e. file:lines, or a link).
 
-## Comments
+## How to create a worktree
 
-Only comment surprises that the user can't infer from the code. Don't comment what the code has already said. Comment
-the contract at declarations and what the code does and why at implementations.
+In Orca create a worktree like this:
+
+```
+orca worktree create --repo <project selector> --name <slug> --branch feature/<slug> --base-branch origin/master --json
+```
+where `<project selector>` comes from the context.
+
+Otherwise:
+
+```bash
+git -C <repo> worktree add -b <branch name> <worktree-dir>/<branch name> origin/master
+```
+where `<worktree-dir>` is specified by the project or `.worktrees` under the repo root instead.
 
 ## Playbooks
 
