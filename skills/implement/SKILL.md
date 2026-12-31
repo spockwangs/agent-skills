@@ -51,20 +51,7 @@ Each implementer subagent:
 - merges the integration branch tip into its own branch before reporting done.
 
 3. Once an **implementer** subagent finishes, merge its branch into the integration branch of every repo the task
-touched, from that repo's original checkout, which is on the integration branch:
-
-```bash
-git -C <repo> merge --ff-only <integration>-t01
-```
-
-Then clean up the worktrees of that task in every repo it touched, so they do not pile up:
-
-```bash
-git -C <repo> worktree remove <worktree-dir>/<integration>-t01
-git -C <repo> worktree prune
-```
-
-Update the plan's `Status` fields and recompute the frontier. Launch everything newly unblocked in parallel. Repeat until every task has finished.
+touched. Then clean up the worktrees of that task in every repo it touched, so they do not pile up. Update the plan's `Status` fields and recompute the frontier. Launch everything newly unblocked in parallel. Repeat until every task has finished.
 
 ## Phase 3: Review
 
