@@ -100,12 +100,14 @@ Use the dedicated commands instead of hand-editing `.orca/bot-tools.json` or Orc
 
 ### 5. Add automations
 
-When the brief includes scheduled or event-triggered behavior:
+Read [references/automation.md](references/automation.md) for trigger forms, run location and results target, precheck, one-time waits, the full prompt contract, commands, and a worked idempotent example. The essentials:
 
-- Inspect `orca automations list --json` and `orca bot item list` first; reuse or edit an existing automation/item for the same scenario.
-- Create with `orca automations create --bot <name> ...` (scheduled with `--trigger`; event with `--on`), make the results target explicit (`--results-to`, default is the bot chat), choose `--runs-in`, and put the automation contract from Hard rule 4 into `--prompt`.
-- Show and edit with `orca automations show <id>` / `orca automations edit <id>`.
-- Do not run `orca automations run` or trigger external writes during setup without consent (Hard rule 6).
+- Inspect `orca automations list --json` and `orca bot item list --bot <name> --json` first; reuse or edit an existing automation/item for the same scenario instead of creating a duplicate.
+- Create with `orca automations create --bot <name> ...`: scheduled with `--trigger`, event-triggered with `--on` (mutually exclusive; use `orca automations trigger-options --bot <name> --json` for available events), or a one-time wait with `--once [--by <time>]`. Make the results target explicit (`--results-to`, default is the bot chat) and choose `--runs-in` (`new` default, `chat`, or `chat:<id>`).
+- Put the contract from Hard rule 4 into `--prompt`: a state file under `state/`, first-run baseline, `NO_REPLY` on no-op, and `orca bot item add`/`set` only when the owner's attention is needed.
+- Add `--precheck <command>` for scheduled gating if useful; manual runs bypass it.
+- Show and edit with `orca automations show <id>` / `orca automations edit <id>`, and check history with `orca automations runs --id <id>`.
+- Do not run `orca automations run` or trigger external writes during setup without explaining the side effect and getting owner consent (Hard rule 6).
 
 ### 6. Verify (read-only)
 
@@ -132,6 +134,7 @@ When asked to adjust an existing bot:
 ## Reference index
 
 - [references/bot-files.md](references/bot-files.md) — bot home layout, Orca-owned vs author-maintained files, `SOUL.md`/`MEMORY.md` structure, memory removal, `state/`, bot-local `skills/`, and symlink rules.
+- [references/automation.md](references/automation.md) — scheduled and event triggers, run location and results target, precheck, one-time waits, the prompt contract, commands, and an idempotent example.
 
 ## Stop and report
 
