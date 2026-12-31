@@ -90,13 +90,14 @@ Read [references/bot-files.md](references/bot-files.md) for the full bot home la
 
 ### 4. Configure capabilities
 
-When the brief needs more capability:
+Read [references/tools-and-skills.md](references/tools-and-skills.md) for commands, layouts, and ownership rules. A bot gets capability from four sources:
 
-- MCP tools: `orca bot tools`, `orca bot tools add <url|command>`, `orca bot tools rm <name>`, `orca bot tools connect <name>`.
-- External services/sign-in: `orca bot connectors` (use `--offer` to show a Connect card from the bot's chat).
-- Skills: bot-local `skills/<name>/SKILL.md`; check `orca bot tools` and `orca bot connectors` status before using them.
+- **MCP tools**: `orca bot tools [--bot <name>]` lists the bot's tools; `orca bot tools add <url|command> [--name <name>] [--bot <name>]` adds one (quote command strings); `orca bot tools connect <name> [--bot <name>]` signs it in; `orca bot tools rm <name> [--bot <name>]` removes one. Check the list first and never hand-edit `.orca/bot-tools.json`.
+- **Connectors**: run `orca bot connectors [--offer <slack|linear|github|google|webhook> [--workspace <org>]]` from the bot's chat. It shows which tool acts for each service, whether it is signed in, and the workspaces/teams usable in automation `in=` filters. `--offer <service>` shows the owner a Connect card.
+- **Bot-local skills**: write `skills/<name>/SKILL.md` in the bot home (frontmatter `name` matches the directory; `description` says when to use it). `.claude/skills` and `.agents/skills` are Orca-managed symlinks to `skills/`; never retarget, replace, or hand-edit them.
+- **Project-linked skills**: Orca manages skills from linked projects in its `bot-linked-skills` directory. Never hand-edit that directory or its links; change the source skill in its repository or configure linked projects through Orca's UI.
 
-Use the dedicated commands instead of hand-editing `.orca/bot-tools.json` or Orca state.
+Use the dedicated commands instead of hand-editing `.orca/bot-tools.json` or Orca state. If a service needs secrets, connect it through `orca bot tools connect` or connectors; never write secrets into files or prompts.
 
 ### 5. Add automations
 
@@ -123,26 +124,29 @@ Do not run `orca automations run` or any external write as part of verification 
 
 ### 7. Maintain an existing bot
 
-When asked to adjust an existing bot:
+When asked to adjust an existing bot, read current state first and change only what the owner requested:
 
-- Read the current `SOUL.md`, `MEMORY.md`, and relevant config first; change only what was requested and surface conflicts for confirmation.
-- Update `SOUL.md` directly; append dated lines to `MEMORY.md`; remove/replace memory via `orca bot memory forget --fact`.
-- Change default agent/model/effort with `orca bot set --bot <name> ...`; change the name via Orca's UI.
-- Remove tools with `orca bot tools rm`; edit automations with `orca automations edit`.
-- Do not delete config, state, items, or automations that were not requested.
+- Read the current `SOUL.md`, `MEMORY.md`, `skills/`, `orca bot list --json`, `orca bot tools --bot <name> --json`, `orca bot connectors --json` (from the bot's chat), `orca automations list --json`, and the bot's items before proposing or making changes. If the request conflicts with existing `SOUL.md`/`MEMORY.md` or a hard rule, point out the conflict and confirm before editing.
+- Behavior and identity: edit `SOUL.md` directly and keep its opening paragraph aligned with the bot's specialty.
+- Memory: append dated lines to `MEMORY.md`; remove or replace a line only with `orca bot memory forget --fact '<original text>'` (see [references/bot-files.md](references/bot-files.md)).
+- Default agent, model, or effort: `orca bot set --bot <name> [--agent <agent>] [--model <id|default>] [--effort <level|default>]`. Use `orca agent models --agent <agent>` for valid model ids; changing the bot's name is done in Orca's bot UI. Explain that `--agent` clears the old agent's saved model/options and `--model default` resets to defaults.
+- Tools and capabilities: remove a tool with `orca bot tools rm <name> --bot <name>`; add/replace with `orca bot tools add`; add or edit bot-local skills under `skills/<name>/SKILL.md`; connect services with `orca bot connectors --offer <service>`. Never hand-edit `bot-linked-skills` or other Orca-managed links.
+- Automations: adjust an existing one with `orca automations edit <id> ...` (keeps its id and run history) instead of creating a duplicate (see [references/automation.md](references/automation.md)).
+- Do not delete config, state, items, tools, skills, memory lines, or automations that were not requested. After changes, re-run the read-only verification in step 6 and report evidence.
 
 ## Reference index
 
 - [references/bot-files.md](references/bot-files.md) — bot home layout, Orca-owned vs author-maintained files, `SOUL.md`/`MEMORY.md` structure, memory removal, `state/`, bot-local `skills/`, and symlink rules.
 - [references/automation.md](references/automation.md) — scheduled and event triggers, run location and results target, precheck, one-time waits, the prompt contract, commands, and an idempotent example.
+- [references/tools-and-skills.md](references/tools-and-skills.md) — MCP tools, connectors, bot-local skills, project-linked skills, ownership rules, capability commands, and maintenance error modes.
 
 ## Stop and report
 
-- Runtime down or CLI unavailable → stop; do not fabricate state or a bot home.
-- Missing or ambiguous bot name → ask and confirm before writing or deleting anything.
+- Runtime down or CLI unavailable → stop; do not fabricate state, a bot home, or a capability.
+- Missing or ambiguous bot name → run `orca bot list --json`, ask and confirm before writing or deleting anything.
 - Invalid template id → use the list the CLI prints; do not guess.
-- Secrets needed → configure through `orca bot tools` or connectors; never write them into files.
-- Verification failure → report the raw output and likely cause.
+- Secrets needed → configure through `orca bot tools connect` or connectors; never write them into files or prompts.
+- Verification failure → keep and report the raw output and likely cause; do not claim success.
 
 ## Done criteria
 
