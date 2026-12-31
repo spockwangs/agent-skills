@@ -35,29 +35,20 @@ Open a todo list with one entry per phase before launching anything.
 
 ## Phase 2: Implement
 
-1. Create the integration branch worktree for each repo. Landing, review and fixes all happen in that checkout, so it stays on  
-the integration branch for the rest of the run. If a worktree has been created for the current session (i.e.  
+1. Create the integration  worktree for this project. Developing, review and fixes all happen in that worktree, so it stays on  
+the integration worktree for the rest of the run. If a worktree has been created for the current session (i.e.  
 `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`), do not create a new one; use that existing worktree
-as the integration branch instead. Otherwise find
-`<worktree-dir>` specified by the project and if not found, use `.worktrees` under the repo root.
-
-```bash
-git -C <repo> worktree add -b <integration> <worktree-dir>/<integration> origin/master
-git -C <worktree-dir>/<integration> push -u origin
-```
+as the integration worktree instead. 
 
 2. Launch a **implementer** subagent in the background for each task using the configured model. Each subagent gets the
 plan path and its task id. You own the plan and subagents should not edit it. A task that touches several repos gets one
-worktree per repo, all on the same branch name, based on the integration branch:
-
-```bash
-git -C <repo> worktree add -b <integration>-t01 <worktree-dir>/<integration>-t01 <integration>
-```
+worktree per repo, all on the same branch name (like `<integration>-t01`, `<integration>-t02` etc.), based on the integration branch.
 
 Each implementer subagent:
-    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-    - calls skill `/tdd` and `/coding-guidelines` to do the task;
-    - merges the integration branch tip into its own branch before reporting done
+
+- confirms its worktree is based on the integration branch before starting, and resets onto it if not;
+- calls skill `/tdd` and `/coding-guidelines` to do the task;
+- merges the integration branch tip into its own branch before reporting done.
 
 3. Once an **implementer** subagent finishes, merge its branch into the integration branch of every repo the task
 touched, from that repo's original checkout, which is on the integration branch:

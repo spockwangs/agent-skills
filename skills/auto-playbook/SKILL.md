@@ -20,14 +20,14 @@ Reply should be terse and clean, easy to read. Every claim should cite evidence 
 
 ## How to create a worktree
 
-In Orca create a worktree like this:
+If running in Orca create a worktree for the project like this:
 
 ```
 orca worktree create --repo <project selector> --name <slug> --branch feature/<slug> --base-branch origin/master --json
 ```
 where `<project selector>` comes from the context.
 
-Otherwise:
+In other agents create a worktree for each repo like this:
 
 ```bash
 git -C <repo> worktree add -b <branch name> <worktree-dir>/<branch name> origin/master
